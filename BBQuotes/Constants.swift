@@ -1,12 +1,12 @@
 //
 //  Constants.swift
-//  BBQuotes
+//  BBQuotesWT
 //
-//  Created by Alex Smith on 10/21/25.
+//  Created by Kenneth Jones on 2/20/24.
 //
 
 enum Constants {
-    static let bbname = "Breaking Bad"
+    static let bbName = "Breaking Bad"
     static let bcsName = "Better Call Saul"
     static let ecName = "El Camino"
 }

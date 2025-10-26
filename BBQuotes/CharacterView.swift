@@ -1,8 +1,8 @@
 //
 //  CharacterView.swift
-//  BBQuotes
+//  BBQuotesWT
 //
-//  Created by Alex Smith on 10/12/25.
+//  Created by Kenneth Jones on 12/21/23.
 //
 
 import SwiftUI
@@ -21,8 +21,7 @@ struct CharacterView: View {
                     
                     ScrollView {
                         TabView {
-                            ForEach(character.images, id: \.self) {
-                                characterImageURL in
+                            ForEach(character.images, id: \.self) { characterImageURL in
                                 AsyncImage(url: characterImageURL) { image in
                                     image
                                         .resizable()
@@ -40,17 +39,18 @@ struct CharacterView: View {
                         VStack(alignment: .leading) {
                             Text(character.name)
                                 .font(.largeTitle)
+                            
                             Text("Portrayed By: \(character.portrayedBy)")
                                 .font(.subheadline)
                             
                             Divider()
                             
-                            Text("\(character.name) Character Info:")
+                            Text("\(character.name) Character Info")
                                 .font(.title2)
                             
                             Text("Born: \(character.birthday)")
                             
-                            Divider ()
+                            Divider()
                             
                             Text("Occupations:")
                             
@@ -61,9 +61,9 @@ struct CharacterView: View {
                             
                             Divider()
                             
-                            Text("Nicknames: ")
+                            Text("Nicknames:")
                             
-                            if character.aliases.count > 0{
+                            if character.aliases.count > 0 {
                                 ForEach(character.aliases, id: \.self) { alias in
                                     Text("•\(alias)")
                                         .font(.subheadline)
@@ -75,7 +75,7 @@ struct CharacterView: View {
                             
                             Divider()
                             
-                            DisclosureGroup("Status (spoiler alert!)") {
+                            DisclosureGroup("Status (spoiler alert!):") {
                                 VStack(alignment: .leading) {
                                     Text(character.status)
                                         .font(.title2)
@@ -94,6 +94,7 @@ struct CharacterView: View {
                                         } placeholder: {
                                             ProgressView()
                                         }
+                                        
                                         Text("How: \(death.details)")
                                             .padding(.bottom, 7)
                                         
@@ -117,5 +118,5 @@ struct CharacterView: View {
 }
 
 #Preview {
-    CharacterView(character: ViewModel().character, show: Constants.bbname)
+    CharacterView(character: ViewModel().character, show: Constants.bbName)
 }

@@ -1,14 +1,14 @@
 //
 //  Episode.swift
-//  BBQuotes
+//  BBQuotesWT
 //
-//  Created by Alex Smith on 10/21/25.
+//  Created by Kenneth Jones on 2/20/24.
 //
 
 import Foundation
 
 struct Episode: Decodable {
-    let episode: Int
+    let episode: Int // 101, 512
     let title: String
     let image: URL
     let synopsis: String

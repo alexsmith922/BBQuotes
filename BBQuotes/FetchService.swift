@@ -1,37 +1,37 @@
 //
 //  FetchService.swift
-//  BBQuotes
+//  BBQuotesWT
 //
-//  Created by Alex Smith on 10/14/25.
+//  Created by Kenneth Jones on 12/4/23.
 //
 
 import Foundation
 
 struct FetchService {
-    enum FetchError: Error {
+    private enum FetchError: Error {
         case badResponse
     }
     
-    private let baseURL = URL(string:"https://breaking-bad-api-six.vercel.app/api")!
+    private let baseURL = URL(string: "https://breaking-bad-api-six.vercel.app/api")!
     
     // https://breaking-bad-api-six.vercel.app/api/quotes/random?production=Breaking+Bad
     func fetchQuote(from show: String) async throws -> Quote {
-        // fetch URL
+        // Build fetch url
         let quoteURL = baseURL.appending(path: "quotes/random")
-        let fetchURL = quoteURL.appending(queryItems: [URLQueryItem(name:"production", value: show)])
+        let fetchURL = quoteURL.appending(queryItems: [URLQueryItem(name: "production", value: show)])
         
-        // fetch data
+        // Fetch data
         let (data, response) = try await URLSession.shared.data(from: fetchURL)
         
-        // handle response
+        // Handle response
         guard let response = response as? HTTPURLResponse, response.statusCode == 200 else {
             throw FetchError.badResponse
         }
         
-        // decode data
+        // Decode data
         let quote = try JSONDecoder().decode(Quote.self, from: data)
         
-        // build response
+        // Return quote
         return quote
     }
     
@@ -44,6 +44,7 @@ struct FetchService {
         guard let response = response as? HTTPURLResponse, response.statusCode == 200 else {
             throw FetchError.badResponse
         }
+        
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         
@@ -71,11 +72,11 @@ struct FetchService {
                 return death
             }
         }
+        
         return nil
-
-        }
+    }
     
-    func fetchEpisode(_ show: String) async throws -> Episode? {
+    func fetchEpisode(from show: String) async throws -> Episode? {
         let episodeURL = baseURL.appending(path: "episodes")
         let fetchURL = episodeURL.appending(queryItems: [URLQueryItem(name: "production", value: show)])
         
@@ -84,6 +85,7 @@ struct FetchService {
         guard let response = response as? HTTPURLResponse, response.statusCode == 200 else {
             throw FetchError.badResponse
         }
+        
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         

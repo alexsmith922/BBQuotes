@@ -1,8 +1,8 @@
 //
 //  ViewModel.swift
-//  BBQuotes
+//  BBQuotesWT
 //
-//  Created by Alex Smith on 10/16/25.
+//  Created by Kenneth Jones on 12/11/23.
 //
 
 import Foundation
@@ -39,6 +39,7 @@ class ViewModel {
         let episodeData = try! Data(contentsOf: Bundle.main.url(forResource: "sampleepisode", withExtension: "json")!)
         episode = try! decoder.decode(Episode.self, from: episodeData)
     }
+    
     func getQuoteData(for show: String) async {
         status = .fetching
         
@@ -59,11 +60,11 @@ class ViewModel {
         status = .fetching
         
         do {
-            if let unwrappedEpisode = try await fetcher.fetchEpisode(show) {
+            if let unwrappedEpisode = try await fetcher.fetchEpisode(from: show) {
                 episode = unwrappedEpisode
+                
+                status = .successEpisode
             }
-            
-            status = .successEpisode
         } catch {
             status = .failed(error: error)
         }

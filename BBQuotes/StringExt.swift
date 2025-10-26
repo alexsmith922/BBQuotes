@@ -1,10 +1,9 @@
 //
 //  StringExt.swift
-//  BBQuotes
+//  BBQuotesWT
 //
-//  Created by Alex Smith on 10/21/25.
+//  Created by Kenneth Jones on 2/20/24.
 //
-import Foundation
 
 extension String {
     func removeSpaces() -> String {

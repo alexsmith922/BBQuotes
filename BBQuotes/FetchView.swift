@@ -1,8 +1,8 @@
 //
 //  FetchView.swift
-//  BBQuotes
+//  BBQuotesWT
 //
-//  Created by Alex Smith on 10/12/25.
+//  Created by Kenneth Jones on 12/15/23.
 //
 
 import SwiftUI
@@ -10,6 +10,7 @@ import SwiftUI
 struct FetchView: View {
     let vm = ViewModel()
     let show: String
+    
     @State var showCharacterInfo = false
     
     var body: some View {
@@ -18,15 +19,18 @@ struct FetchView: View {
                 Image(show.removeCaseAndSpace())
                     .resizable()
                     .frame(width: geo.size.width * 2.7, height: geo.size.height * 1.2)
+                
                 VStack {
-                    VStack{
+                    VStack {
                         Spacer(minLength: 60)
                         
                         switch vm.status {
                         case .notStarted:
                             EmptyView()
+                            
                         case .fetching:
                             ProgressView()
+                            
                         case .successQuote:
                             Text("\"\(vm.quote.quote)\"")
                                 .minimumScaleFactor(0.5)
@@ -58,15 +62,15 @@ struct FetchView: View {
                             .onTapGesture {
                                 showCharacterInfo.toggle()
                             }
+                            
                         case .successEpisode:
                             EpisodeView(episode: vm.episode)
                             
                         case .failed(let error):
                             Text(error.localizedDescription)
-                                .background(.ultraThinMaterial)
-                                .clipShape(.rect(cornerRadius: 7))
                         }
-                        Spacer(minLength:20)
+                        
+                        Spacer(minLength: 20)
                     }
                     
                     HStack {
@@ -101,6 +105,7 @@ struct FetchView: View {
                         }
                     }
                     .padding(.horizontal, 30)
+                    
                     Spacer(minLength: 95)
                 }
                 .frame(width: geo.size.width, height: geo.size.height)
@@ -116,6 +121,6 @@ struct FetchView: View {
 }
 
 #Preview {
-    FetchView(show: Constants.bbname)
+    FetchView(show: Constants.bbName)
         .preferredColorScheme(.dark)
 }

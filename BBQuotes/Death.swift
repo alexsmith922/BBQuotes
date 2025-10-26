@@ -1,8 +1,8 @@
 //
 //  Death.swift
-//  BBQuotes
+//  BBQuotesWT
 //
-//  Created by Alex Smith on 10/12/25.
+//  Created by Kenneth Jones on 12/3/23.
 //
 
 import Foundation

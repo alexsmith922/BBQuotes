@@ -1,8 +1,8 @@
 //
 //  ContentView.swift
-//  BBQuotes
+//  BBQuotesWT
 //
-//  Created by Alex Smith on 10/12/25.
+//  Created by Kenneth Jones on 12/2/23.
 //
 
 import SwiftUI
@@ -10,8 +10,8 @@ import SwiftUI
 struct ContentView: View {
     var body: some View {
         TabView {
-            Tab(Constants.bbname, systemImage: "tortoise") {
-                FetchView(show: Constants.bbname)
+            Tab(Constants.bbName, systemImage: "tortoise") {
+                FetchView(show: Constants.bbName)
             }
             
             Tab(Constants.bcsName, systemImage: "briefcase") {

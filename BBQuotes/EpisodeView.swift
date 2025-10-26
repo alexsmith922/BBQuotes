@@ -1,8 +1,8 @@
 //
 //  EpisodeView.swift
-//  BBQuotes
+//  BBQuotesWT
 //
-//  Created by Alex Smith on 10/22/25.
+//  Created by Kenneth Jones on 2/24/24.
 //
 
 import SwiftUI
@@ -18,7 +18,8 @@ struct EpisodeView: View {
             Text(episode.seasonEpisode)
                 .font(.title2)
             
-            AsyncImage(url: episode.image) { image in image
+            AsyncImage(url: episode.image) { image in
+                image
                     .resizable()
                     .scaledToFit()
                     .clipShape(.rect(cornerRadius: 15))
@@ -31,12 +32,11 @@ struct EpisodeView: View {
                 .minimumScaleFactor(0.5)
                 .padding(.bottom)
             
-            Text("Written by: \(episode.writtenBy)")
+            Text("Written By: \(episode.writtenBy)")
             
-            Text("Directed by: \(episode.directedBy)")
+            Text("Directed By: \(episode.directedBy)")
             
-            Text("Air date: \(episode.airDate)")
-                
+            Text("Aired: \(episode.airDate)")
         }
         .padding()
         .foregroundStyle(.white)

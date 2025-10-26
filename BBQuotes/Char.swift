@@ -1,8 +1,8 @@
 //
-//  Character.swift
-//  BBQuotes
+//  Char.swift
+//  BBQuotesWT
 //
-//  Created by Alex Smith on 10/12/25.
+//  Created by Kenneth Jones on 12/3/23.
 //
 
 import Foundation
@@ -25,10 +25,9 @@ struct Char: Decodable {
         case aliases
         case status
         case portrayedBy
-        case death
     }
     
-    init(from decoder: any Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.name = try container.decode(String.self, forKey: .name)
         self.birthday = try container.decode(String.self, forKey: .birthday)
